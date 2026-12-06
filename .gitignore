@@ -1,4 +1,7 @@
 vivado/project/
-*vivado*.jou
-*vivado*.log
-*vivado*.str
+*.jou
+*.log
+*.logfile
+*.str
+.Xil/
+vivado/ip/caravel_kria/caravel_kria/

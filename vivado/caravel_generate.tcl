@@ -2,7 +2,7 @@
 # Generate the local Vivado project from vivado/config/.
 #
 #   vivado -mode batch -source vivado/caravel_generate.tcl -tclargs nexys_a7
-#   vivado -mode batch -source vivado/caravel_generate.tcl -tclargs kria_k26
+#   vivado -mode batch -source vivado/caravel_generate.tcl -tclargs kria_kr26
 #
 # Output goes to vivado/project/ (gitignored). It is deleted and rebuilt on
 # every run, so never keep hand edits there -- change the config instead.
@@ -83,7 +83,6 @@ add_files -norecurse -fileset sources_1 $rtl_files
 set inc {}
 foreach d $include_dirs { lappend inc [file join $repo_root $d] }
 set_property include_dirs $inc [get_filesets sources_1]
-set_property top $target(top) [get_filesets sources_1]
 
 # --- constraints -----------------------------------------------------------
 foreach c $target(constraints) {
@@ -94,6 +93,18 @@ foreach c $target(constraints) {
         puts "WARNING: constraints file missing: $c"
     }
 }
+# Constraints that only make sense on the implemented netlist.
+if {[info exists target(constraints_impl)]} {
+    foreach c $target(constraints_impl) {
+        set path [file join $repo_root $c]
+        if {[file exists $path]} {
+            add_files -norecurse -fileset constrs_1 $path
+            set_property used_in_synthesis false [get_files $path]
+        } else {
+            puts "WARNING: constraints file missing: $c"
+        }
+    }
+}
 
 # --- IP (copied into the project so the repo's .xci files stay untouched) --
 foreach x $target(ip) {
@@ -101,8 +112,23 @@ foreach x $target(ip) {
 }
 if {[llength [get_ips -quiet]]} {
     catch {upgrade_ip -quiet [get_ips]}
+    # Per-target overrides: target(ip_config) = {<ip name> {CONFIG.x value ...} ...}
+    if {[info exists target(ip_config)]} {
+        dict for {ip_name ip_cfg} $target(ip_config) {
+            set_property -dict $ip_cfg [get_ips $ip_name]
+        }
+    }
     catch {generate_target all [get_ips]}
 }
+
+# --- block design (optional): built from a script, wrapper becomes the top --
+if {[info exists target(bd)]} {
+    update_compile_order -fileset sources_1
+    source [file join $repo_root $target(bd)]
+    set bd_file [get_files [get_property FILE_NAME [current_bd_design]]]
+    add_files -norecurse -fileset sources_1 [make_wrapper -files $bd_file -top]
+}
+set_property top $target(top) [get_filesets sources_1]
 
 # --- simulation suites: one simset each ------------------------------------
 catch {delete_fileset [get_filesets sim_1]}

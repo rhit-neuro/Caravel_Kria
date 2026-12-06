@@ -103,8 +103,8 @@ set_property -dict { PACKAGE_PIN K18   IOSTANDARD LVCMOS33 } [get_ports { flash_
 #set_property -dict { PACKAGE_PIN L14   IOSTANDARD LVCMOS33 } [get_ports { QSPI_DQ[2] }]; #IO_L2P_T0_D02_14 Sch=qspi_dq[2]
 #set_property -dict { PACKAGE_PIN M14   IOSTANDARD LVCMOS33 } [get_ports { QSPI_DQ[3] }]; #IO_L2N_T0_D03_14 Sch=qspi_dq[3] 
 set_property -dict { PACKAGE_PIN L13   IOSTANDARD LVCMOS33 } [get_ports { flash_csb }]; #IO_L6P_T0_FCS_B_14 Sch=qspi_csn
-set_property -dict {                   IOSTANDARD LVCMOS33 } [get_ports { flash_clk }]
-# clock is handled by STARTUPE2 module
+# Real flash clock goes through STARTUPE2/USRCCLKO; 
+set_property -dict { PACKAGE_PIN G18   IOSTANDARD LVCMOS33 } [get_ports { flash_clk }]; #IO_L22P_T3_A17_15 Sch=ja[10]
 
 ##CPU SPI Pins (PMOD JD) 
 set_property -dict { PACKAGE_PIN H4    IOSTANDARD LVCMOS33 } [get_ports { mprj_io[32] }]; #spi_sck
@@ -163,20 +163,27 @@ set_property -dict { PACKAGE_PIN E17   IOSTANDARD LVCMOS33 } [get_ports { mprj_i
 set_property -dict { PACKAGE_PIN F18   IOSTANDARD LVCMOS33 } [get_ports { mprj_io[6] }]; #ser_tx    #IO_L22N_T3_A16_15 Sch=ja[9]
 #set_property -dict { PACKAGE_PIN G18   IOSTANDARD LVCMOS33 } [get_ports { JA[10] }]; #IO_L22P_T3_A17_15 Sch=ja[10]
 
-#Misc IO pins
-# set_property -dict { PACKAGE_PIN H16   IOSTANDARD LVCMOS33 } [get_ports { mprj_io[12] }]
-# set_property -dict { PACKAGE_PIN C17   IOSTANDARD LVCMOS33 } [get_ports { mprj_io[13] }]
-# set_property -dict { PACKAGE_PIN D18   IOSTANDARD LVCMOS33 } [get_ports { mprj_io[14] }]
-# set_property -dict { PACKAGE_PIN E18   IOSTANDARD LVCMOS33 } [get_ports { mprj_io[15] }]
-# set_property -dict { PACKAGE_PIN G17   IOSTANDARD LVCMOS33 } [get_ports { mprj_io[16] }]
-# set_property -dict { PACKAGE_PIN E7    IOSTANDARD LVCMOS33 } [get_ports { mprj_io[17] }]
-# set_property -dict { PACKAGE_PIN J3    IOSTANDARD LVCMOS33 } [get_ports { mprj_io[18] }]
-# set_property -dict { PACKAGE_PIN J4    IOSTANDARD LVCMOS33 } [get_ports { mprj_io[19] }]
-# set_property -dict { PACKAGE_PIN E6    IOSTANDARD LVCMOS33 } [get_ports { mprj_io[20] }]
-# set_property -dict { PACKAGE_PIN H4    IOSTANDARD LVCMOS33 } [get_ports { mprj_io[21] }]
-# set_property -dict { PACKAGE_PIN H1    IOSTANDARD LVCMOS33 } [get_ports { mprj_io[22] }]
-# set_property -dict { PACKAGE_PIN G1    IOSTANDARD LVCMOS33 } [get_ports { mprj_io[23] }]
-# set_property -dict { PACKAGE_PIN G3    IOSTANDARD LVCMOS33 } [get_ports { mprj_io[24] }]
+#Unused mprj_io pads: need to be assigned for bitstream gen
+set_property -dict { PACKAGE_PIN D14  IOSTANDARD LVCMOS33 } [get_ports { mprj_io[7] }]; #JB1
+set_property -dict { PACKAGE_PIN F16  IOSTANDARD LVCMOS33 } [get_ports { mprj_io[8] }]; #JB2
+set_property -dict { PACKAGE_PIN G16  IOSTANDARD LVCMOS33 } [get_ports { mprj_io[9] }]; #JB3
+set_property -dict { PACKAGE_PIN H14  IOSTANDARD LVCMOS33 } [get_ports { mprj_io[10] }]; #JB4
+set_property -dict { PACKAGE_PIN E16  IOSTANDARD LVCMOS33 } [get_ports { mprj_io[11] }]; #JB7
+set_property -dict { PACKAGE_PIN F13  IOSTANDARD LVCMOS33 } [get_ports { mprj_io[12] }]; #JB8
+set_property -dict { PACKAGE_PIN G13  IOSTANDARD LVCMOS33 } [get_ports { mprj_io[13] }]; #JB9
+set_property -dict { PACKAGE_PIN H16  IOSTANDARD LVCMOS33 } [get_ports { mprj_io[14] }]; #JB10
+set_property -dict { PACKAGE_PIN K1   IOSTANDARD LVCMOS33 } [get_ports { mprj_io[15] }]; #JC1
+set_property -dict { PACKAGE_PIN F6   IOSTANDARD LVCMOS33 } [get_ports { mprj_io[16] }]; #JC2
+set_property -dict { PACKAGE_PIN J2   IOSTANDARD LVCMOS33 } [get_ports { mprj_io[17] }]; #JC3
+set_property -dict { PACKAGE_PIN G6   IOSTANDARD LVCMOS33 } [get_ports { mprj_io[18] }]; #JC4
+set_property -dict { PACKAGE_PIN E7   IOSTANDARD LVCMOS33 } [get_ports { mprj_io[19] }]; #JC7
+set_property -dict { PACKAGE_PIN J3   IOSTANDARD LVCMOS33 } [get_ports { mprj_io[20] }]; #JC8
+set_property -dict { PACKAGE_PIN J4   IOSTANDARD LVCMOS33 } [get_ports { mprj_io[21] }]; #JC9
+set_property -dict { PACKAGE_PIN E6   IOSTANDARD LVCMOS33 } [get_ports { mprj_io[22] }]; #JC10
+set_property -dict { PACKAGE_PIN G2   IOSTANDARD LVCMOS33 } [get_ports { mprj_io[23] }]; #JD9
+set_property -dict { PACKAGE_PIN F3   IOSTANDARD LVCMOS33 } [get_ports { mprj_io[24] }]; #JD10
+set_property -dict { PACKAGE_PIN A14  IOSTANDARD LVCMOS33 } [get_ports { mprj_io[30] }]; #XADC XA_N1
+set_property -dict { PACKAGE_PIN A13  IOSTANDARD LVCMOS33 } [get_ports { mprj_io[31] }]; #XADC XA_P1
 
 # set_property MARK_DEBUG false [get_nets clock_core]
 
